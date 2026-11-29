@@ -211,7 +211,7 @@ const HC=[['I want to…',x=>/\bI want to\b/i.test(x)],
  ['transport: by plane, by ferry, by bus, in a carriage…',x=>/\b(by (plane|ferry|bus|taxi|car|train)|in a carriage)\b/i.test(x)],
  ['five sentences',x=>x.split(/[.!?]+/).filter(s=>s.trim().length>2).length>=5]];
 /* ---------- state ---------- */
-const R=TASKS.map(t=>({got:0,total:t.type==='write'?4:(t.items?t.items.length:(t.text.match(/\{/g)||[]).length),done:false,mist:[]}));
+const R=TASKS.map(t=>({got:0,total:t.type==='write'?HC.length:(t.items?t.items.length:(t.text.match(/\{/g)||[]).length),done:false,mist:[]}));
 let who='',started=null,cur=0,writing='';
 const CAMN={bella:'Bella Boo',zed:'Zed',coach:'Coach Thunder',gran:'Grandma Lu',gus:'Grandpa Gus',waffle:'Waffle',pixel:'Pixel'};
 const host=$('#tasks');
@@ -242,7 +242,7 @@ TASKS.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b
 {const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='Report';b.onclick=()=>goReport();tn.appendChild(b);}
 function navUpd(){[...tn.children].forEach((b,k)=>{if(k<TASKS.length){b.className=(R[k].done?'done':R[k].skipped?'skip':'')+(cur===k+1?' on':'');}else b.className='rp'+(cur>TASKS.length?' on':'');});
   const d=R.filter(x=>x.done).length;$('#prog').textContent=d+' / '+TASKS.length;$('#bar').style.width=(d/TASKS.length*100)+'%';}
-function upScore(k){const r=R[k];$('#sc'+k).textContent=TASKS[k].type==='write'?`Checklist ${r.got} / 4`:`${r.got} / ${r.total}`;}
+function upScore(k){const r=R[k];$('#sc'+k).textContent=TASKS[k].type==='write'?`Checklist ${r.got} / ${r.total}`:`${r.got} / ${r.total}`;}
 function finish(k){R[k].done=true;R[k].skipped=false;$('#nx'+k).disabled=false;$('#sk'+k).hidden=true;$('#skn'+k).hidden=true;upScore(k);
   const r=R[k];if(r.got===r.total)confetti(80);navUpd();}
 function show(n){document.querySelectorAll('.step').forEach(e=>e.classList.remove('on'));
@@ -316,7 +316,7 @@ function mkWrite(t,k,body){
   const upd=()=>{const v=ta.value;let n=0;HC.forEach((c,i)=>{const ok=c[1](v);lis[i].classList.toggle('ok',ok);if(ok)n++;});return n;};
   ta.oninput=upd;
   body.querySelector('#wrDone').onclick=()=>{const n=upd();
-    if(n<4&&!body.dataset.warned){body.dataset.warned=1;$('#wrMsg').textContent='Look at the checklist: something is missing. Press again to finish anyway.';return;}
+    if(n<HC.length&&!body.dataset.warned){body.dataset.warned=1;$('#wrMsg').textContent='Look at the checklist: something is missing. Press again to finish anyway.';return;}
     writing=ta.value.trim();R[k].got=n;ta.readOnly=true;body.querySelector('#wrDone').disabled=true;$('#wrMsg').textContent='';finish(k);};}
 
 /* ---------- start ---------- */
@@ -327,7 +327,7 @@ $('#back').onclick=()=>{const j=R.findIndex(r=>!r.done);show(j>=0?j+1:1);};
 /* ---------- report card (one screenshot) ---------- */
 function fmt(d){const p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()}, ${p(d.getHours())}:${p(d.getMinutes())}`;}
 function status(r,k){const touched=r.got>0||r.mist.length>0;if(!r.done&&!touched)return 'skipped';
-  return (TASKS[k].type==='write'?'✓ '+r.got+'/4':r.got+'/'+r.total)+(r.done?'':' · not finished');}
+  return (TASKS[k].type==='write'?'✓ '+r.got+'/'+r.total:r.got+'/'+r.total)+(r.done?'':' · not finished');}
 let reported=false;
 function renderReport(){
   const left=R.map((r,k)=>r.done?0:k+1).filter(Boolean);
