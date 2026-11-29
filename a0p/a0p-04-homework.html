@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Homework · A1 Lesson 4</title>
+<title>Homework · A0+ Lesson 4</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
 :root{--bg:#F3EEFF;--paper:#fff;--ink:#1D1A3B;--muted:#5E5980;--sun:#FFD23F;--coral:#7E57F5;--coral-d:#5A35D1;--teal:#EE8A00;--sky:#FF5FA2;--ok:#14A86B;--bad:#E5374F;--soft:#FFF8D6;--mint:#EDE6FF;--pink:#FFE3E7;
@@ -137,13 +137,13 @@ body.end .top{display:none}
 <script>
 (function(){
 const $=s=>document.querySelector(s);
-const HW={level:'A1',lesson:'Lesson 4',title:'Are there any animals?',wlabel:'My safari park'};
+const HW={level:'A0+',lesson:'Lesson 4',title:'Are there any animals?',wlabel:'My safari park'};
 const norm=s=>String(s||'').toLowerCase().replace(/[’`´]/g,"'").replace(/\s+/g,' ').replace(/^\s|\s$/g,'').replace(/[.?!]+$/,'');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.querySelectorAll('img[data-r]').forEach(i=>{if(RB[i.dataset.r])i.src=RB[i.dataset.r];});
 
-/* ---------- tasks: A1 lesson 4, Are there any animals? ---------- */
+/* ---------- tasks: A0+ lesson 4, Are there any animals? ---------- */
 const TASKS=[
  {type:'mcq',title:'Look and answer',ru:'Посмотри на эмодзи и выбери верный ответ. Много животных: there are / there aren’t.',cam:['max_smile','Hi! I’m Cam. Look at my park pictures!'],items:[
   ['🦊🦊🦊',['There are some foxes.','There aren’t any foxes.'],'There are some foxes.'],

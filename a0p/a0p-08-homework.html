@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Homework · A1 Lesson 11</title>
+<title>Homework · A0+ Lesson 8</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
 :root{--bg:#F3EEFF;--paper:#fff;--ink:#1D1A3B;--muted:#5E5980;--sun:#FFD23F;--coral:#7E57F5;--coral-d:#5A35D1;--teal:#EE8A00;--sky:#FF5FA2;--ok:#14A86B;--bad:#E5374F;--soft:#FFF8D6;--mint:#EDE6FF;--pink:#FFE3E7;
@@ -107,14 +107,14 @@ body.end .top{display:none}
 .cam.waffle .nm,.cam.pixel .nm{color:#B5651D}.cam.waffle img,.cam.pixel img{background:#FFEBD2;object-position:50% 12%}
 .q .clk{width:96px;height:96px;display:block;margin:6px 0}
 </style></head><body>
-<header class="top"><div class="top-in"><h1>Cam’s mission · Lesson 11</h1><span class="prog" id="prog">0 / 6</span></div><div class="bar"><i id="bar"></i></div><nav class="tn" id="tn" aria-label="Tasks"></nav></header>
+<header class="top"><div class="top-in"><h1>Cam’s mission · Lesson 8</h1><span class="prog" id="prog">0 / 6</span></div><div class="bar"><i id="bar"></i></div><nav class="tn" id="tn" aria-label="Tasks"></nav></header>
 <main class="wrap">
 
 <section class="step on" id="s0">
   <div class="card">
-    <div class="eyebrow">Homework · Lesson 11</div>
-    <h2>Wild week review</h2>
-    <div class="cam"><img data-r="max_smile" alt="Cam"><div class="bub"><b class="nm">Cam</b>Hi! I’m Cam, the cameraman. Today’s mission has 6 short tasks about animals, There are / aren’t and your busy week. At the end you get a report card for your teacher!</div></div>
+    <div class="eyebrow">Homework · Lesson 8</div>
+    <h2>Do you play tennis?</h2>
+    <div class="cam"><img data-r="max_smile" alt="Cam"><div class="bub"><b class="nm">Cam</b>Hi! I’m Cam, the cameraman. Today’s mission has 6 short tasks about Do you...? questions and weekend fun. At the end you get a report card for your teacher!</div></div>
     <p class="ru">6 заданий, примерно 15 минут. Каждый ответ проверяется сразу, исправить его нельзя, так что не спеши. Трудное задание можно пропустить и вернуться к нему позже: номера заданий вверху экрана. В конце сделай скриншот отчёта и отправь учителю. Не закрывай страницу, пока не отправишь скриншот: после перезагрузки всё начнётся заново.</p>
     <label class="f">Your name <input id="name" autocomplete="given-name" placeholder="Your name"></label>
     <div class="row"><button class="btn coral" id="start" disabled>Start →</button></div>
@@ -137,58 +137,55 @@ body.end .top{display:none}
 <script>
 (function(){
 const $=s=>document.querySelector(s);
-const HW={level:'A1',lesson:'Lesson 11',title:'Wild week review',wlabel:'My busy week'};
+const HW={level:'A0+',lesson:'Lesson 8',title:'Do you play tennis?',wlabel:'My weekend'};
 const norm=s=>String(s||'').toLowerCase().replace(/[’`´]/g,"'").replace(/\s+/g,' ').replace(/^\s|\s$/g,'').replace(/[.?!]+$/,'');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.querySelectorAll('img[data-r]').forEach(i=>{if(RB[i.dataset.r])i.src=RB[i.dataset.r];});
 
-/* ---------- tasks: A1 lesson 11, Review 1: Wild week ---------- */
+/* ---------- tasks: A0+ lesson 8, Do You Play Tennis ---------- */
 const TASKS=[
- {type:'mcq',title:'Cam’s film notes',ru:'Прочитай заметки Cam и выбери ответ.',cam:['max_smile','Hi! I’m Cam. Check my film notes with me!'],
-  read:'<p>🎬 There are three pandas in my film. 🐼🐼🐼 There are two camels. 🐫🐫 There aren’t any wolves.</p>',items:[
-  ['How many pandas are there?',['three','two','five'],'three'],
-  ['Are there any camels?',['Yes, there are.','No, there aren’t.'],'Yes, there are.'],
-  ['Are there any wolves?',['No, there aren’t.','Yes, there are.'],'No, there aren’t.'],
-  ['There are ___ camels.',['two','three','twelve'],'two']]},
- {type:'gaps',title:'There are…',ru:'Впиши слова из рамки. Нажми на слово, чтобы вставить его.',cam:['max_think','Some words are missing!'],
-  box:['some','any','Are','aren’t','How many'],
-  text:'1. 🐒🐒 There are {some} monkeys in the park.\n2. 🐺❌ There aren’t {any} wolves here.\n3. ❓ {Are} there any cubs?\n4. ❌ No, there {aren’t}.\n5. 🐘🐘 {How many} elephants are there? Two!'},
- {type:'order',title:'My week',ru:'Нажимай слова по порядку, чтобы получились предложения и вопросы.',cam:['max_hmm','Oh no! My words are mixed up.'],items:[
-  ['We play tennis on Saturday.',['tennis','on','We','Saturday','play'],'-'],
-  ['They don’t go to school on Sunday.',['school','They','Sunday','to','don’t','on','go'],'-'],
-  ['Do you watch TV at the weekend?',['TV','the','Do','weekend','you','at','watch'],'-'],
-  ['What time is it?',['time','it','What','is'],'-']]},
- {type:'mcq',title:'From your memo',ru:'Задание по памятке-шпаргалке: найди ловушки. Можно подсматривать!',cam:['max_think','Open your memo. Find the traps!'],items:[
-  ['There aren’t ___ bears.',['any','some','a'],'any'],
-  ['I ___ play basketball.',['don’t','not','no'],'don’t'],
-  ['We swim ___ the weekend.',['at','of','to'],'at'],
-  ['It’s five ___.',['o’clock','clock','clocks'],'o’clock'],
-  ['thirty = ___',['30','13','3'],'30'],
-  ['Which is right?',['On Friday I do karate.','On friday I do karate.','On Friday i do karate.'],'On Friday I do karate.']]},
- {type:'select',title:'Key words',ru:'Слова из памятки. Выбери слово, каждое — один раз. Можно подсматривать в памятку!',cam:['max_yay','Key words! You can do it!'],
-  box:['crocodile','kangaroo','elephant','country','a hundred','favourite','Wednesday','do gymnastics','fly a kite','busy'],items:[
-  ['🐊 A green ___ can swim.','crocodile'],
-  ['🦘 A ___ can jump very far.','kangaroo'],
-  ['🐘 An ___ has got a long nose.','elephant'],
-  ['🗺️ China is a big ___.','country'],
-  ['💯 Fifty and fifty is ___.','a hundred'],
-  ['❤️ Pizza is my ___ food.','favourite'],
-  ['📅 Monday, Tuesday, ___, Thursday.','Wednesday'],
-  ['🤸 We jump and ___ in the gym.','do gymnastics'],
-  ['🪁 It’s windy! Let’s ___ in the park.','fly a kite'],
-  ['🗓️ I can’t play today. I’m very ___.','busy']]},
- {type:'write',title:'My busy week',ru:'Напиши 3–4 коротких предложения о своей неделе: что ты делаешь, что не делаешь и что делаешь на выходных.',cam:['max_dream','Last task! Tell me about your week.'],
-  placeholder:'On Monday I … I don’t … At the weekend I …'}
+ {type:'mcq',title:'Yes or no?',ru:'✅ — «да», ❌ — «нет». Выбери ответ или слово.',cam:['max_think','I’ve got questions for you. Choose!'],items:[
+  ['Do you play tennis? ✅',['Yes, I do.','No, I don’t.','Yes, I am.'],'Yes, I do.'],
+  ['Do you watch TV? ❌',['No, I don’t.','Yes, I do.','No, I not.'],'No, I don’t.'],
+  ['___ you play football? ⚽',['Do','Are','Is'],'Do'],
+  ['Do you ___ swimming? 🏊',['go','going','to go'],'go'],
+  ['___ the weekend, I play. 📅',['At','Of','To'],'At']]},
+ {type:'order',title:'Make the question',ru:'Собери вопрос: нажимай на слова по порядку.',cam:['max_wink','My questions are mixed up. Help me!'],items:[
+  ['Do you play tennis',['tennis','Do','play','you']],
+  ['Do you watch TV',['TV','you','Do','watch']],
+  ['Do you visit Grandma',['Grandma','visit','Do','you']],
+  ['Do you go to the park',['park','to','Do','go','the','you']]]},
+ {type:'gaps',title:'Cam’s interview',ru:'Cam берёт интервью у Zed. Впиши слова из рамки: нажми на слово, и оно встанет в пропуск. Каждое — один раз.',cam:['max_smile','This is my interview with Zed. Put the words back!'],
+  box:['watch','don’t','Do','go','do'],
+  text:'Cam: {Do} you play football? ⚽\nZed: Yes, I {do}.\nCam: Do you {go} swimming? 🏊\nZed: No, I {don’t}.\nCam: Do you {watch} TV? 📺\nZed: Yes, every day!'},
+ {type:'mcq',title:'From your memo',ru:'Задание по памятке: правило и ловушка. Можно подсматривать!',cam:['max_hmm','Open your memo. Find the trap!'],items:[
+  ['Which is right?',['Do you play tennis?','Do play you tennis?','Do you playing tennis?'],'Do you play tennis?'],
+  ['Do you go to the park? The short answer:',['Yes, I do.','Yes, I am.','Yes, I go to.'],'Yes, I do.'],
+  ['___ Saturday',['on','at','in'],'on'],
+  ['___ TV',['watch','look','play'],'watch'],
+  ['“Every day” — это…',['каждый день','в выходные','по субботам'],'каждый день']]},
+ {type:'select',title:'Words of the lesson',ru:'Слова из памятки к уроку 8. Выбери слово или фразу, каждую — один раз. Можно подсматривать в памятку!',cam:['max_game','Read the clue and choose!'],
+  box:['watch TV','play football','every day','go swimming','visit Grandma','Yes, I do.','at the weekend','play video games','go to the park','play tennis'],items:[
+  ['⚽ I kick the ball. I ___.','play football'],
+  ['🎾 I’ve got a racket and a small ball. I ___.','play tennis'],
+  ['👵 On Sunday we go and ___.','visit Grandma'],
+  ['📅 Saturday and Sunday: ___.','at the weekend'],
+  ['🗓️ Monday, Tuesday … Sunday: ___.','every day'],
+  ['🏊 There’s a big pool. I ___.','go swimming'],
+  ['🎮 I’ve got a new game on my computer. I ___.','play video games'],
+  ['📺 I sit on the sofa and ___.','watch TV'],
+  ['🌳 I like trees and slides. I ___.','go to the park'],
+  ['Do you like pizza? 🍕 ✅ ___','Yes, I do.']]},
+ {type:'write',title:'My weekend',ru:'Напиши 3 предложения о выходных и 1 вопрос другу. Например: At the weekend I go to the park. I don’t play tennis. Do you play football?',cam:['max_dream','Last task! Tell me about your weekend.'],
+  placeholder:'At the weekend I … I don’t … Do you … ?'}
 ];
 
 /* checklist for the writing task */
-const HDAY='(monday|tuesday|wednesday|thursday|friday|saturday|sunday)';
-const HC=[['“On …day I …”',x=>new RegExp('\\bon\\s+'+HDAY+'s?\\s*,?\\s+(i|we)\\s+\\S+|\\b(i|we)\\s+[^.!?]*\\bon\\s+'+HDAY,'i').test(x)],
- ['“I don’t …”',x=>/\b(i|we) don['’]?t\s+\S+/i.test(x)],
- ['“At the weekend …”',x=>/at the weekend/i.test(x)],
- ['BIG letters: days, I and every new sentence; full stops',x=>{const t=x.trim();const p=t.split(/(?<=[.!?])\s+|\n+/).filter(Boolean);
-  return p.length>=3&&/[.!]$/.test(t)&&p.every(s=>/^[A-ZА-Я]/.test(s))&&!/(^|[^A-Za-z])i([^A-Za-z]|$)/.test(t)&&!new RegExp('\\b'+HDAY).test(t);}]];
+const HC=[['“at the weekend”',x=>/\bat the weekend\b/i.test(x)],
+ ['“I …” + what you do',x=>/\bI\s+(play|go|watch|visit|read|swim|ride|sing|draw|do|have|cook|skate)\b/.test(x)],
+ ['“I don’t …”',x=>/\bI\s+(don[’']?t|do not)\s+[a-z]+/i.test(x)],
+ ['a question: “Do you …?”',x=>/\bdo you\s+[a-z][^?.!]*\?/i.test(x)]];
 /* ---------- state ---------- */
 const R=TASKS.map(t=>({got:0,total:t.type==='write'?4:(t.items?t.items.length:(t.text.match(/\{/g)||[]).length),done:false,mist:[]}));
 let who='',started=null,cur=0,writing='';
