@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1D1A3B">
+<title>Level Up · карточки слов</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+:root{--ink:#1D1A3B;--sun:#FFD23F;--muted:#6B6690;--line:#E4DEFF;--bg:#F6F4FF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.35}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px 30px}
+header{background:var(--ink);color:#fff;padding:16px 16px 18px;border-radius:0 0 20px 20px;margin:0 -14px 16px}
+header h1{font-family:"Rubik",sans-serif;font-weight:800;font-size:26px;margin:0;color:var(--sun)}
+header p{margin:4px 0 0;font-weight:700;opacity:.9;font-size:14.5px}
+.grid{display:grid;gap:12px}
+a.lv{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:#fff;border:2.2px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:14px 16px;transition:transform .08s,box-shadow .08s}
+a.lv:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.badge{flex:none;min-width:64px;height:64px;border-radius:16px;background:var(--sun);border:2.2px solid var(--ink);display:grid;place-items:center;font-family:"Rubik",sans-serif;font-weight:800;font-size:22px;padding:0 6px}
+.lv b{font-family:"Rubik",sans-serif;font-weight:800;font-size:19px;display:block}
+.lv span{color:var(--muted);font-weight:800;font-size:14px}
+.how{margin-top:20px;background:#fff;border:1.8px dashed var(--ink);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}
+.how b{font-family:"Rubik",sans-serif}
+.how p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Карточки слов</h1><p>Level Up · выбери уровень</p></header>
+  <div class="grid">
+    <a class="lv" href="./pre/"><div class="badge">Pre</div><div><b>Level Up Pre</b><span>13 тем · 90 слов</span></div></a>
+    <a class="lv" href="./a0/"><div class="badge">A0</div><div><b>Level Up A0</b><span>15 тем · 112 слов</span></div></a>
+    <a class="lv" href="./a0p/"><div class="badge">A0+</div><div><b>Level Up A0+</b><span>22 тем · 240 слов</span></div></a>
+    <a class="lv" href="./a1s/"><div class="badge">A1</div><div><b>Level Up A1</b><span>13 тем · 150 слов</span></div></a>
+    <a class="lv" href="./a1/"><div class="badge">A1+</div><div><b>Level Up A1+</b><span>28 тем · 464 слов</span></div></a>
+    <a class="lv" href="./a2/"><div class="badge">A2</div><div><b>Level Up A2</b><span>67 тем · 997 слов</span></div></a>
+  </div>
+  <div class="how">
+    <p><b>Как это работает.</b> Вверху вкладки: номер урока. Нажми на карточку, чтобы перевернуть её.</p>
+    <p>«Знаю» — слово выучено, «Ещё учу» — карточка вернётся в конец. Слова, которые не получились, собираются во вкладке «Трудные».</p>
+    <p>Прогресс сохраняется в браузере на этом устройстве.</p>
+  </div>
+</div>
+</body>
+</html>
