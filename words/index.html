@@ -20,6 +20,10 @@ a.lv:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
 .badge{flex:none;min-width:64px;height:64px;border-radius:16px;background:var(--sun);border:2.2px solid var(--ink);display:grid;place-items:center;font-family:"Rubik",sans-serif;font-weight:800;font-size:22px;padding:0 6px}
 .lv b{font-family:"Rubik",sans-serif;font-weight:800;font-size:19px;display:block}
 .lv span{color:var(--muted);font-weight:800;font-size:14px}
+.lab{font-weight:900;font-size:13px;color:var(--muted);margin:0 2px 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2.2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 3px 0 var(--ink);margin-bottom:16px;background:#fff}
+.seg button{border:0;background:#fff;padding:11px 6px;font:inherit;font-weight:900;font-size:15px;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:#7E57F5;color:#fff}
 .how{margin-top:20px;background:#fff;border:1.8px dashed var(--ink);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}
 .how b{font-family:"Rubik",sans-serif}
 .how p{margin:0 0 6px}
@@ -28,10 +32,14 @@ a.lv:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
 <body>
 <div class="wrap">
   <header><h1>Карточки слов</h1><p>Level Up · выбери уровень</p></header>
+  <div class="lab">Что показывать на карточке</div>
+  <div class="seg" id="dir" role="group" aria-label="Что показывать на карточке">
+    <button data-v="ru">русский → English</button><button data-v="en">English → русский</button>
+  </div>
   <div class="grid">
     <a class="lv" href="./pre/"><div class="badge">Pre</div><div><b>Level Up Pre</b><span>13 тем · 90 слов</span></div></a>
-    <a class="lv" href="./a0/"><div class="badge">A0</div><div><b>Level Up A0</b><span>16 тем · 120 слов</span></div></a>
-    <a class="lv" href="./a0p/"><div class="badge">A0+</div><div><b>Level Up A0+</b><span>23 тем · 250 слов</span></div></a>
+    <a class="lv" href="./a0/"><div class="badge">A0</div><div><b>Level Up A0</b><span>17 тем · 128 слов</span></div></a>
+    <a class="lv" href="./a0p/"><div class="badge">A0+</div><div><b>Level Up A0+</b><span>24 тем · 262 слов</span></div></a>
     <a class="lv" href="./a1s/"><div class="badge">A1</div><div><b>Level Up A1</b><span>13 тем · 150 слов</span></div></a>
     <a class="lv" href="./a1/"><div class="badge">A1+</div><div><b>Level Up A1+</b><span>28 тем · 464 слов</span></div></a>
     <a class="lv" href="./a2/"><div class="badge">A2</div><div><b>Level Up A2</b><span>67 тем · 997 слов</span></div></a>
@@ -42,5 +50,14 @@ a.lv:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
     <p>Прогресс сохраняется в браузере на этом устройстве.</p>
   </div>
 </div>
+<script>
+(function(){
+  var d='ru'; try{var s=localStorage.getItem('wc-dir'); if(s==='en'||s==='ru')d=s;}catch(e){}
+  var bs=document.querySelectorAll('#dir button');
+  function sync(){bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===d));});}
+  bs.forEach(function(b){b.addEventListener('click',function(){d=b.dataset.v;try{localStorage.setItem('wc-dir',d);}catch(e){}sync();});});
+  sync();
+})();
+</script>
 </body>
 </html>

@@ -20,7 +20,8 @@ header.top{background:var(--ink);color:#fff;padding:10px 14px 12px;border-radius
 .top .sub{font-weight:800;font-size:12.5px;opacity:.9}
 .gear{background:rgba(255,255,255,.14);border:0;border-radius:12px;width:40px;height:40px;font-size:20px;color:#fff}
 /* tabs */
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -12px;padding:6px 12px 8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -12px;padding:0 12px 8px}
+.tabs{margin:0 -12px;padding:6px 12px 8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
 .tabs::-webkit-scrollbar{height:5px}.tabs::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
 .tab{flex:0 0 auto;min-width:42px;height:42px;padding:0 11px;border-radius:12px;border:1.8px solid var(--ink);background:#fff;font-family:"Rubik",sans-serif;font-weight:800;font-size:15px;position:relative;overflow:hidden;scroll-snap-align:center;background-image:linear-gradient(to top,#C9F2E0 var(--p,0%),transparent var(--p,0%))}
 .tab.wide{padding:0 13px;font-family:"Nunito",sans-serif;font-weight:900;font-size:14px}
@@ -66,14 +67,7 @@ header.top{background:var(--ink);color:#fff;padding:10px 14px 12px;border-radius
 .ex i{display:block;color:var(--muted);font-style:normal;font-size:13px;font-weight:700}
 .trap{margin-top:6px;background:var(--soft);border-radius:9px;padding:5px 9px;font-size:13.5px;font-weight:700}
 .trap b{color:var(--coral-d)}
-.spk{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--sun);font-size:17px;line-height:1;padding:0;display:inline-grid;place-items:center;box-shadow:0 2px 0 var(--ink);vertical-align:middle}
-.spk:active{transform:translateY(2px);box-shadow:none}
-.spk.on{background:var(--coral);color:#fff}
-.spk.sm{width:30px;height:30px;font-size:14px;margin-left:6px;box-shadow:none}
-.front .spk{margin-top:6px}
-.nospeech .spk{display:none}
-/* actions */
-.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px}
+.front .act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px}
 .btn{border:2.2px solid var(--ink);border-radius:16px;padding:13px 8px;font-weight:900;font-size:17px;background:#fff;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn.learn{background:#FFE3DA}
@@ -110,7 +104,7 @@ header.top{background:var(--ink);color:#fff;padding:10px 14px 12px;border-radius
 .seg{display:flex;border:1.8px solid var(--ink);border-radius:11px;overflow:hidden}
 .seg button{border:0;background:#fff;padding:7px 12px;font-weight:800;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--sun)}
-.seg.dir{display:grid;grid-template-columns:1fr 1fr;margin:0 0 12px;border-radius:14px;border-width:2.2px;box-shadow:0 3px 0 var(--ink)}
+.seg.dir{display:grid;grid-template-columns:1fr 1fr;margin:0;border-radius:14px;border-width:2.2px;box-shadow:0 3px 0 var(--ink)}
 .seg.dir button{padding:11px 6px;font-weight:900;font-size:15px}
 .seg.dir button[aria-pressed=true]{background:var(--coral);color:#fff}
 .sheet .close{margin-top:14px;width:100%}
@@ -132,12 +126,14 @@ header.top{background:var(--ink);color:#fff;padding:10px 14px 12px;border-radius
     </div>
   </header>
 
-  <nav class="tabs" id="tabs" role="tablist" aria-label="Уроки"></nav>
+  <div class="sticky">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Уроки"></nav>
+    <div class="seg dir" id="o-dir" role="group" aria-label="Что показывать на карточке">
+      <button data-v="ru">русский → English</button><button data-v="en">English → русский</button>
+    </div>
+  </div>
   <div class="lh"><div><b id="lt"></b><span id="ls"></span></div><div class="stat" id="stat"></div></div>
   <div class="bar"><i id="barfill"></i></div>
-  <div class="seg dir" id="o-dir" role="group" aria-label="Что показывать на карточке">
-    <button data-v="en">English → русский</button><button data-v="ru">русский → English</button>
-  </div>
 
   <main id="main"></main>
 
@@ -147,10 +143,6 @@ header.top{background:var(--ink);color:#fff;padding:10px 14px 12px;border-radius
 <div class="set" id="set">
   <div class="sheet" role="dialog" aria-label="Настройки">
     <h3>Настройки</h3>
-    <div class="opt"><span>Перемешивать карточки</span>
-      <div class="seg" id="o-shuf"><button data-v="1">да</button><button data-v="0">нет</button></div></div>
-    <div class="opt" id="o-auto-row"><span>Произносить слово при переворачивании</span>
-      <div class="seg" id="o-auto"><button data-v="1">да</button><button data-v="0">нет</button></div></div>
     <div class="opt" id="o-pics-row"><span>Картинки на карточках</span>
       <div class="seg" id="o-pics"><button data-v="1">да</button><button data-v="0">нет</button></div></div>
     <button class="btn reset" id="reset">Сбросить прогресс этого уровня</button>
@@ -166,40 +158,11 @@ const DATA=[{"id":"01","cards":[{"pic":"👕","pos":"NOUN","say":"<s>ти́:<\/s
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='wc1-'+META.code;
-let S={st:{},o:{dir:'en',shuf:0,pics:1,auto:1}};
-try{const r=JSON.parse(localStorage.getItem(KEY)||'null'); if(r){S.st=r.st||{};Object.assign(S.o,r.o||{});}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
-
-/* ---- speech (голос браузера, без аудиофайлов) ---- */
-const TTS='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-let voice=null;
-function pickVoice(){
-  if(!TTS)return;
-  const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
-  const rank=v=>(/en[-_]GB/i.test(v.lang)?0:/en[-_]US/i.test(v.lang)?1:2)*2+(v.localService?0:1);
-  vs.sort((a,b)=>rank(a)-rank(b));
-  voice=vs[0]||null;
-}
-if(TTS){pickVoice();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickVoice);}
-const RATE={pre:.7,a0:.75,a0p:.8,a1s:.85}[META.code]||.9;
-const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent;};
-const spoken=t=>String(t).replace(/\s*[·/]\s*/g,', ').replace(/\s+[—–]\s+/g,', ').replace(/[…★]/g,'').replace(/\s+/g,' ').trim();
-let curBtn=null;
-function speak(text,btn){
-  if(!TTS)return;
-  speechSynthesis.cancel();
-  if(curBtn){curBtn.classList.remove('on');curBtn=null;}
-  const u=new SpeechSynthesisUtterance(spoken(text));
-  u.lang=voice?voice.lang:'en-GB'; if(voice)u.voice=voice; u.rate=RATE;
-  if(btn){curBtn=btn;btn.classList.add('on');u.onend=u.onerror=()=>{btn.classList.remove('on');if(curBtn===btn)curBtn=null;};}
-  speechSynthesis.speak(u);
-}
-const spkBtn=(t,sm)=>TTS?`<button class="spk${sm?' sm':''}" type="button" data-say="${esc(t)}" aria-label="Произнести">🔊</button>`:'';
-if(!TTS)document.body.classList.add('nospeech');
-document.addEventListener('click',e=>{
-  const b=e.target.closest&&e.target.closest('.spk'); if(!b)return;
-  e.stopPropagation(); e.preventDefault(); speak(b.dataset.say,b);
-},true);
+/* направление общее для всех уровней; по умолчанию русский → English */
+let S={st:{},o:{dir:'ru',pics:1}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null'); if(r){S.st=r.st||{};const o=r.o||{};if(o.pics!=null)S.o.pics=o.pics;}}catch(e){}
+try{const d=localStorage.getItem('wc-dir'); if(d==='en'||d==='ru')S.o.dir=d;}catch(e){}
+const save=()=>{try{S.o.v=2;localStorage.setItem(KEY,JSON.stringify({st:S.st,o:{pics:S.o.pics,v:2}}));}catch(e){}};
 
 /* ---- data ---- */
 const lessons=DATA.map(l=>({...l,cards:l.cards.map((c,i)=>({...c,key:l.id+'|'+c.en,lid:l.id,i}))}));
@@ -218,7 +181,7 @@ function openTab(t,restart){
   tab=t; view='cards'; flipped=false; undo=[];
   const cs=cardsOf(t);
   deck=cs.filter(c=>S.st[c.key]!=='k');
-  if(S.o.shuf) shuffle(deck);
+  shuffle(deck);
   renderTabs(); renderAll();
   const el=document.querySelector('.tab[aria-selected=true]'); if(el) el.scrollIntoView({inline:'center',block:'nearest'});
   try{history.replaceState(null,'','#'+t);}catch(e){}
@@ -264,12 +227,11 @@ function backHtml(c,first){
   h+='<div class="b-sub">';
   if(!ru){h+=`<span class="big" style="font-size:19px">${esc(c.en)}</span>`;}
   else {h+=`<span style="font-weight:900;font-size:17px">${esc(c.ru)}</span>`;}
-  h+=spkBtn(c.en);
   if(c.forms) h+=`<span class="forms">${esc(c.forms)}</span>`;
   if(c.say) h+=`<span class="say">${c.say}</span>`;
   if(c.ipa) h+=`<span class="ipa">${esc(c.ipa)}</span>`;
   h+='</div>';
-  (c.ex||[]).forEach(x=>{h+=`<p class="ex">${x.en}${spkBtn(plain(x.en),1)}<i>${esc(x.ru)}</i></p>`;});
+  (c.ex||[]).forEach(x=>{h+=`<p class="ex">${x.en}<i>${esc(x.ru)}</i></p>`;});
   if(c.trap) h+=`<div class="trap">${c.trap}</div>`;
   return h;
 }
@@ -283,7 +245,6 @@ function frontHtml(c){
     h+=`<div class="big">${esc(c.en)}</div>`;
     if(c.forms) h+=`<div class="forms">${esc(c.forms)}</div>`;
     if(c.say) h+=`<span class="say">${c.say}</span>`;
-    h+='<div>'+spkBtn(c.en)+'</div>';
   }
   h+='<div class="hint">нажми, чтобы перевернуть</div>';
   return h;
@@ -345,14 +306,13 @@ function renderList(m){
 /* ---- interaction ---- */
 function flip(){
   const c=$('#card');if(!c)return;flipped=!flipped;c.classList.toggle('flipped',flipped);
-  if(flipped&&S.o.auto&&deck.length)speak(deck[0].en);
 }
 function answer(kn){
   if(!deck.length)return;
   const c=deck[0];
   undo.push({deck:deck.slice(),key:c.key,prev:S.st[c.key]});
   if(kn){S.st[c.key]='k';deck.shift();}
-  else{S.st[c.key]='h';deck.push(deck.shift());}
+  else{S.st[c.key]='h';deck.shift();const at=deck.length?1+Math.floor(Math.random()*deck.length):0;deck.splice(Math.min(at,deck.length),0,c);}
   save(); flipped=false;
   const el=$('#card');
   if(el){el.classList.add('fly');el.style.transform=`translateX(${kn?'':'-'}110%) rotate(${kn?8:-8}deg)`;el.style.opacity='0';
@@ -403,17 +363,14 @@ document.addEventListener('keydown',e=>{
 /* ---- settings ---- */
 function syncSet(){
   const sync=(id,val)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(val))));
-  sync('o-dir',S.o.dir);sync('o-shuf',S.o.shuf?1:0);sync('o-pics',S.o.pics?1:0);sync('o-auto',S.o.auto?1:0);
-  $('#o-auto-row').style.display=TTS?'':'none';
+  sync('o-dir',S.o.dir);sync('o-pics',S.o.pics?1:0);
   $('#o-pics-row').style.display=hasPics?'':'none';
 }
 function closeSet(){$('#set').classList.remove('open');}
 $('#gear').onclick=()=>{syncSet();$('#set').classList.add('open');};
 $('#close').onclick=()=>{closeSet();openTab(tab);};
 $('#set').addEventListener('click',e=>{if(e.target.id==='set'){closeSet();}});
-$('#o-dir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===S.o.dir)return;S.o.dir=b.dataset.v;save();flipped=false;syncSet();if(TTS)speechSynthesis.cancel();renderAll();});
-$('#o-shuf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.o.shuf=+b.dataset.v;save();syncSet();}});
-$('#o-auto').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.o.auto=+b.dataset.v;save();syncSet();}});
+$('#o-dir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===S.o.dir)return;S.o.dir=b.dataset.v;try{localStorage.setItem('wc-dir',S.o.dir);}catch(_){}flipped=false;syncSet();renderAll();});
 $('#o-pics').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.o.pics=+b.dataset.v;save();syncSet();}});
 $('#reset').onclick=()=>{if(confirm('Сбросить весь прогресс на этом уровне?')){S.st={};save();closeSet();openTab(tab);}};
 
