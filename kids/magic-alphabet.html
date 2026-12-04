@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Magic Alphabet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1D1A3B;--night:#1C2152;--paper:#FFF6E0;--gold:#FFD23F;--red:#C8213A;--green:#14A86B;--bad:#E5374F;--lilac:#B9A8FF;
+--head:'Lilita One',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;--read:'Andika','Comic Sans MS',sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--night) radial-gradient(#4A53A8 1.6px,transparent 1.7px) 0 0/26px 26px;color:var(--ink);font:700 18px/1.4 var(--body);min-height:100vh;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,summary:focus-visible{outline:4px solid var(--lilac);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:4px solid var(--ink);padding:8px 14px;display:flex;align-items:center;gap:8px}
+.top .title{font:400 24px/1.1 var(--head);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{border:3px solid var(--ink);border-radius:99px;background:#fff;padding:3px 12px;font-size:16px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink);min-height:40px}
+.pill.gold{background:var(--gold)}
+body.teacher #tBtn{background:var(--lilac)}
+main{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);padding:18px;margin-bottom:16px;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;line-height:1.1}
+h1{font-size:40px}h2{font-size:30px}h3{font-size:22px}
+.center{text-align:center}
+.btn{border:3px solid var(--ink);border-radius:16px;background:var(--gold);box-shadow:4px 4px 0 var(--ink);font:400 21px var(--head);padding:10px 22px;min-height:56px}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:#fff}.btn.go{background:#9BEBC6}.btn.small{font-size:16px;min-height:42px;padding:5px 14px}
+.btn:disabled{opacity:.4}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.muted{font-weight:700;opacity:.65;font-size:15px}
+
+/* home */
+.hero{text-align:center;display:grid;gap:6px;justify-items:center}
+.hero .wiz{font-size:84px;line-height:1}
+.rank{font:400 22px var(--head);color:var(--red)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.menu button{border:4px solid var(--ink);border-radius:24px;background:#fff;box-shadow:6px 6px 0 var(--ink);padding:16px 8px 14px;display:grid;gap:4px;justify-items:center;min-height:150px;align-content:center;animation:in .3s}
+.menu button:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.menu .ic{font-size:54px;line-height:1}
+.menu b{font:400 25px var(--head)}
+.menu small{font-size:15px;opacity:.7}
+.menu .m1{background:#FFE9A8}.menu .m2{background:#CFEFFF}.menu .m3{background:#D9F5DF}.menu .m4{background:#E7DEFF}
+
+/* chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.chip{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:6px 14px;font:400 19px var(--head);min-height:44px}
+.chip.on{background:var(--red);color:#fff}
+
+/* learn grid */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.lt{border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:3px 3px 0 var(--ink);padding:6px 4px;display:grid;justify-items:center;gap:0;min-height:112px;position:relative}
+.lt .big{font:700 40px/1.1 var(--read)}
+.lt .em{font-size:30px;line-height:1.1}
+.lt .st{font-size:13px;color:#E39B00;letter-spacing:1px;height:16px}
+.lt.s3{background:#D8F6E8}
+.lt.lit{background:var(--gold);transform:scale(1.08)}
+.detail{display:grid;gap:10px;justify-items:center;text-align:center}
+.detail .bigL{font:700 130px/1 var(--read);letter-spacing:6px}
+.detail .em{font-size:100px;line-height:1.05}
+.detail .wd{font:700 44px var(--read)}
+.wd .hl,.wordtxt .hl{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;width:100%}
+.tonly{display:none}
+body.teacher .tonly{display:block}
+.tinfo{background:#EFE9FF;border:3px dashed var(--ink);border-radius:14px;padding:6px 12px;font-size:15px;text-align:left}
+
+/* quiz */
+.qbar{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.qbar i{width:20px;height:20px;border-radius:50%;border:3px solid var(--ink);background:#fff}
+.qbar i.ok{background:var(--green)}.qbar i.no{background:var(--bad)}.qbar i.now{background:var(--gold)}
+.prompt{display:grid;gap:6px;justify-items:center;text-align:center;margin-bottom:12px}
+.prompt .emo{font-size:96px;line-height:1.05}
+.wordtxt{font:700 42px var(--read)}
+.prompt .bigL{font:700 110px/1 var(--read)}
+.ask{font:400 24px var(--head)}
+.seq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.seq span{min-width:58px;height:70px;border:3px solid var(--ink);border-radius:14px;background:#fff;display:grid;place-items:center;font:700 38px var(--read);padding:0 6px}
+.seq span.blank{background:var(--gold);border-style:dashed}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:520px;margin:0 auto}
+.opts[data-n="3"]{grid-template-columns:repeat(3,1fr)}
+.opt{border:4px solid var(--ink);border-radius:22px;background:#fff;box-shadow:5px 5px 0 var(--ink);font:700 64px/1 var(--read);min-height:110px;display:grid;place-items:center}
+.opt:active:not(:disabled){transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.opt.right{background:#9BEBC6;animation:pop .4s}
+.opt.wrong{background:#FFC2CB;animation:shake .35s;opacity:.55}
+.opt.hint{animation:pulse .7s infinite}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes pulse{50%{transform:scale(1.08);background:var(--gold)}}
+.spk{border:4px solid var(--ink);border-radius:50%;width:110px;height:110px;background:var(--gold);box-shadow:5px 5px 0 var(--ink);font-size:52px}
+
+/* spell */
+.pic{font-size:110px;line-height:1.05;text-align:center;min-height:120px}
+.slots{display:flex;gap:8px;justify-content:center;margin:6px 0 16px;flex-wrap:wrap}
+.slot{width:58px;height:74px;border:4px solid var(--ink);border-radius:14px;background:#fff;display:grid;place-items:center;font:700 44px var(--read)}
+.slot.ghost{color:#C9C3E4}
+.slot.fill{background:#9BEBC6;animation:pop .35s}
+.slot.glow{background:var(--gold)}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:560px;margin:0 auto 14px}
+.tile{width:72px;height:80px;border:4px solid var(--ink);border-radius:18px;background:#fff;box-shadow:4px 4px 0 var(--ink);font:700 46px var(--read);display:grid;place-items:center}
+.tile:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.tile.used{visibility:hidden}
+.tile.wrong{animation:shake .35s;background:#FFC2CB}
+.tile.hint{animation:pulse .7s infinite}
+.bounce{animation:bounce .6s}
+@keyframes bounce{30%{transform:translateY(-18px) scale(1.1)}60%{transform:none}80%{transform:translateY(-6px)}}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.res div{background:#fff;border:3px solid var(--ink);border-radius:14px;text-align:center;padding:4px}
+.res .e{font-size:34px;line-height:1.1}.res .s{font-size:12px;color:#E39B00}
+.bigstars{font-size:46px;text-align:center;letter-spacing:4px}
+.confetti{position:fixed;top:-10px;font-size:28px;pointer-events:none;z-index:50;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.7}}
+details.card summary{font:400 20px var(--head);cursor:pointer}
+details.card p,details.card li{font-size:16px;font-weight:600}
+details.card ul{padding-left:20px;margin:6px 0}
+@media (max-width:520px){h1{font-size:32px}.detail .bigL{font-size:104px}.slot{width:46px;height:62px;font-size:36px}.tile{width:62px;height:70px;font-size:40px}.opt{font-size:54px;min-height:96px}.top .title{font-size:20px}}
+@media (max-width:440px){.top .title{display:none}.top{justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="pill" id="homeBtn" aria-label="Домой">🏠</button>
+  <div class="title">Magic Alphabet</div>
+  <div class="pill gold" id="pts">⭐ 0</div>
+  <button class="pill" id="sndBtn" aria-label="Звук">🔊</button>
+  <button class="pill" id="tBtn" aria-label="Для учителя">👩‍🏫</button>
+</div>
+<main id="app"></main>
+<script>
+(function(){
+'use strict';
+const DATA={
+  "letters": [
+    {"l":"a","w":"apple","e":"🍎","name":"ay","snd":"короткий /æ/ как в apple"},
+    {"l":"b","w":"bus","e":"🚌","name":"bee","snd":"/b/ коротко, без «ы»"},
+    {"l":"c","w":"cat","e":"🐱","name":"see","snd":"/k/ как в cat"},
+    {"l":"d","w":"dog","e":"🐶","name":"dee","snd":"/d/ коротко"},
+    {"l":"e","w":"egg","e":"🥚","name":"ee","snd":"короткий /e/ как в egg"},
+    {"l":"f","w":"fish","e":"🐟","name":"eff","snd":"/f/ тянем «ффф»"},
+    {"l":"g","w":"goat","e":"🐐","name":"jee","snd":"/g/ коротко"},
+    {"l":"h","w":"hat","e":"🎩","name":"aitch","snd":"/h/ выдох «хх»"},
+    {"l":"i","w":"iguana","e":"🦎","name":"eye","snd":"короткий /ɪ/ как в it"},
+    {"l":"j","w":"juice","e":"🧃","name":"jay","snd":"/dʒ/ как в juice"},
+    {"l":"k","w":"kite","e":"🪁","name":"kay","snd":"/k/ коротко"},
+    {"l":"l","w":"lion","e":"🦁","name":"ell","snd":"/l/ тянем «лллл»"},
+    {"l":"m","w":"monkey","e":"🐵","name":"em","snd":"/m/ тянем «мммм»"},
+    {"l":"n","w":"nose","e":"👃","name":"en","snd":"/n/ тянем «нннн»"},
+    {"l":"o","w":"octopus","e":"🐙","name":"oh","snd":"короткий /ɒ/ как в octopus"},
+    {"l":"p","w":"pig","e":"🐷","name":"pee","snd":"/p/ коротко, с выдохом"},
+    {"l":"q","w":"queen","e":"👸","name":"cue","snd":"/kw/ как в queen"},
+    {"l":"r","w":"robot","e":"🤖","name":"are","snd":"/r/ как в robot"},
+    {"l":"s","w":"sun","e":"☀️","name":"ess","snd":"/s/ тянем «сссс»"},
+    {"l":"t","w":"tiger","e":"🐯","name":"tee","snd":"/t/ коротко, с выдохом"},
+    {"l":"u","w":"umbrella","e":"☂️","name":"you","snd":"короткий /ʌ/ как в umbrella"},
+    {"l":"v","w":"van","e":"🚐","name":"vee","snd":"/v/ тянем «вввв»"},
+    {"l":"w","w":"whale","e":"🐳","name":"double you","snd":"/w/ губы трубочкой"},
+    {"l":"x","w":"fox","e":"🦊","p":2,"name":"ex","snd":"/ks/ в конце слова"},
+    {"l":"y","w":"yo-yo","e":"🪀","name":"why","snd":"/j/ как в yes"},
+    {"l":"z","w":"zebra","e":"🦓","name":"zee","snd":"/z/ тянем «зззз»"}
+  ],
+  "spell": [
+    {"w":"cat","e":"🐱"},{"w":"dog","e":"🐶"},{"w":"pig","e":"🐷"},{"w":"sun","e":"☀️"},{"w":"bus","e":"🚌"},
+    {"w":"hat","e":"🎩"},{"w":"van","e":"🚐"},{"w":"bed","e":"🛏️"},{"w":"egg","e":"🥚"},{"w":"box","e":"📦"},
+    {"w":"fox","e":"🦊"},{"w":"bat","e":"🦇"},{"w":"map","e":"🗺️"},{"w":"pen","e":"🖊️"},{"w":"rat","e":"🐀"},
+    {"w":"hen","e":"🐔"},{"w":"web","e":"🕸️"},{"w":"leg","e":"🦵"},{"w":"nut","e":"🥜"},{"w":"bug","e":"🐛"},
+    {"w":"bin","e":"🗑️"},{"w":"log","e":"🪵"},{"w":"cow","e":"🐮"},{"w":"car","e":"🚗"},{"w":"owl","e":"🦉"},
+    {"w":"bee","e":"🐝"},{"w":"key","e":"🔑"},
+    {"w":"fish","e":"🐟"},{"w":"frog","e":"🐸"},{"w":"duck","e":"🦆"},{"w":"bird","e":"🐦"},{"w":"lion","e":"🦁"},
+    {"w":"bear","e":"🐻"},{"w":"ball","e":"⚽"},{"w":"kite","e":"🪁"},{"w":"milk","e":"🥛"},{"w":"tree","e":"🌳"},
+    {"w":"star","e":"⭐"},{"w":"moon","e":"🌙"},{"w":"hand","e":"✋"},{"w":"ship","e":"🚢"},{"w":"bike","e":"🚲"},
+    {"w":"boat","e":"⛵"},{"w":"cake","e":"🎂"},{"w":"taxi","e":"🚕"},{"w":"wand","e":"🪄"},{"w":"goat","e":"🐐"},
+    {"w":"horse","e":"🐴"},{"w":"tiger","e":"🐯"},{"w":"zebra","e":"🦓"},{"w":"snake","e":"🐍"},{"w":"robot","e":"🤖"},
+    {"w":"pizza","e":"🍕"},{"w":"truck","e":"🚚"},{"w":"train","e":"🚆"},{"w":"plane","e":"✈️"},{"w":"apple","e":"🍎"},
+    {"w":"wizard","e":"🧙"},{"w":"monkey","e":"🐵"},{"w":"rocket","e":"🚀"},{"w":"dragon","e":"🐉"},{"w":"castle","e":"🏰"},
+    {"w":"broom","e":"🧹"},{"w":"ghost","e":"👻"},{"w":"whale","e":"🐳"},{"w":"queen","e":"👸"},{"w":"sheep","e":"🐑"}
+  ]
+};
+const AUDIO={};
+const $=s=>document.querySelector(s);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[rnd(a.length)];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const AB='abcdefghijklmnopqrstuvwxyz'.split('');
+const L={};DATA.letters.forEach(x=>{x.p=x.p||0;L[x.l]=x});
+const GROUPS=[['a','e'],['f','j'],['k','o'],['p','t'],['u','z']].map(([a,b])=>AB.slice(AB.indexOf(a),AB.indexOf(b)+1));
+const gName=g=>g[0].toUpperCase()+'–'+g[g.length-1].toUpperCase();
+const LOOK={b:'dpq',d:'bpq',p:'bdq',q:'pgd',m:'nw',n:'mhr',u:'vn',v:'uy',i:'jlt',l:'ijt',j:'il',c:'eo',e:'co',o:'ce',g:'qy',h:'nb',a:'oe',s:'z',z:'s',t:'fl',f:'t',w:'vm',y:'vg',r:'n',k:'x',x:'k'};
+const SAMEBEG={c:'kq',k:'cq',q:'ck'};            // буквы, с которых слово может звучать так же
+const EAR=['bcdegptvz','fmnsxl','ajk','iyr','quw'];  // буквы, похожие на слух
+const ESC=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------- состояние ---------- */
+const KEY='magic-alphabet-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S=Object.assign({l:{},w:{},rounds:0,sound:true},S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const sc=l=>S.l[l]||0;
+const stars=l=>Math.min(3,Math.floor(sc(l)/3));
+const wst=w=>Math.min(3,S.w[w]||0);
+const bump=(l,ok)=>{S.l[l]=Math.max(0,Math.min(9,sc(l)+(ok?1:-1)));save()};
+const total=()=>AB.reduce((a,l)=>a+stars(l),0)+Object.keys(S.w).reduce((a,w)=>a+wst(w),0);
+const RANKS=[[0,'Новичок'],[15,'Ученик волшебника'],[50,'Волшебник'],[120,'Мастер букв']];
+const rank=()=>{let r=RANKS[0][1];RANKS.forEach(([n,t])=>{if(total()>=n)r=t});return r};
+const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+
+/* ---------- звук ---------- */
+const has=k=>Object.prototype.hasOwnProperty.call(AUDIO,k);
+const clips={};let tok=0,cur=null,ctx=null;
+function stopSay(){tok++;if(cur){try{cur.pause()}catch(e){}}}
+function say(keys){
+  stopSay();const my=tok;
+  if(!S.sound)return Promise.resolve();
+  return keys.filter(has).reduce((p,k)=>p.then(()=>new Promise(res=>{
+    if(my!==tok)return res();
+    const a=clips[k]||(clips[k]=new Audio(AUDIO[k]));cur=a;
+    try{a.currentTime=0}catch(e){}
+    const done=()=>{a.onended=a.onerror=null;res()};
+    a.onended=done;a.onerror=done;
+    const pr=a.play();if(pr&&pr.catch)pr.catch(done);
+  })),Promise.resolve());
+}
+function tone(fr,d,type,vol){
+  if(!S.sound)return;
+  try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();const t=ctx.currentTime;
+    fr.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';o.frequency.value=f;
+      g.gain.setValueAtTime(vol||.14,t+i*d);g.gain.exponentialRampToValueAtTime(.001,t+i*d+d*1.7);
+      o.connect(g);g.connect(ctx.destination);o.start(t+i*d);o.stop(t+i*d+d*1.8)})}catch(e){}
+}
+const good=()=>tone([660,880],.1);
+const bad=()=>tone([240,190],.14,'triangle',.12);
+const cheer=()=>tone([523,659,784,1047],.12);
+const anyAudio=p=>Object.keys(AUDIO).some(k=>k.startsWith(p));
+function burst(){for(let i=0;i<16;i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(['✨','⭐','🌟','🪄','💫']);
+  s.style.left=rnd(96)+'vw';s.style.animationDelay=(rnd(400)/1000)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2100)}}
+
+/* ---------- каркас ---------- */
+const app=$('#app');let scr='home';
+const setPts=()=>{$('#pts').textContent='⭐ '+total();$('#sndBtn').textContent=S.sound?'🔊':'🔇'};
+function go(name,fn){stopSay();abcTok++;scr=name;document.body.dataset.scr=name;fn();setPts();window.scrollTo(0,0)}
+$('#homeBtn').onclick=()=>go('home',home);
+$('#sndBtn').onclick=()=>{S.sound=!S.sound;if(!S.sound)stopSay();save();setPts()};
+$('#tBtn').onclick=()=>document.body.classList.toggle('teacher');
+const act={};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&act[b.dataset.a]&&!b.disabled)act[b.dataset.a](b)});
+const Lt=(l,up)=>up?l.toUpperCase():l;
+const bothCase=l=>l.toUpperCase()+l;
+const wordHtml=x=>[...x.w].map((c,i)=>i===x.p?'<span class="hl">'+c+'</span>':c).join('');
+const dots=(n,arr)=>'<div class="qbar">'+Array.from({length:n},(_,i)=>'<i class="'+(arr[i]||(i===arr.length?'now':''))+'"></i>').join('')+'</div>';
+
+/* ---------- главная ---------- */
+function expected(){
+  const k=[];DATA.letters.forEach(x=>{k.push('name_'+x.l,'sound_'+x.l)});
+  const ws=new Set(DATA.letters.map(x=>x.w).concat(DATA.spell.map(x=>x.w)));ws.forEach(w=>k.push('word_'+w));return k;
+}
+function home(){
+  const ex=expected(),have=ex.filter(has).length;
+  app.innerHTML=
+  '<section class="card hero"><div class="wiz">🧙</div><h1>Magic Alphabet</h1><div class="rank">'+rank()+' · ⭐ '+total()+'</div></section>'+
+  '<div class="menu">'+
+  '<button class="m1" data-a="learn"><span class="ic">🔤</span><b>Буквы</b><small>знакомимся</small></button>'+
+  '<button class="m2" data-a="questMenu"><span class="ic">🎯</span><b>Игра</b><small>найди букву</small></button>'+
+  '<button class="m3" data-a="spellMenu"><span class="ic">✍️</span><b>Слова</b><small>собери по буквам</small></button>'+
+  '<button class="m4" data-a="starsScr"><span class="ic">🏆</span><b>Мои звёзды</b><small>что получилось</small></button>'+
+  '</div>'+
+  '<details class="card tonly"><summary>👩‍🏫 Для учителя</summary>'+
+  '<p><b>Озвучка:</b> подключено '+have+' из '+ex.length+' файлов'+(have?'':' — звука в игре пока нет, буквы и слова называет учитель; задания «на слух» появятся, когда будут файлы')+'.</p>'+
+  '<ul><li>10–15 минут: «Буквы» (одна группа) → «Игра» на ту же группу → 1 раунд «Слов».</li>'+
+  '<li>Букву называем звуком («ммм», «т» без «э»), как в плане уроков; название буквы («эм», «ти») — для алфавита по порядку. Подсказки по звукам видны под буквой в режиме учителя.</li>'+
+  '<li>В «Словах» нельзя поставить неверную букву: плитка трясётся, после двух ошибок подсвечивается нужная. Новое слово показано бледными буквами, потом только картинка.</li>'+
+  '<li>Звёзды хранятся в браузере устройства (на другом телефоне начнётся заново).</li>'+
+  '<li><button class="btn small alt" data-a="reset">Стереть звёзды</button></li></ul></details>';
+}
+act.reset=b=>{if(b.dataset.sure){S.l={};S.w={};S.rounds=0;save();go('home',home)}else{b.dataset.sure=1;b.textContent='Точно стереть? Нажми ещё раз';setTimeout(()=>{b.dataset.sure='';b.textContent='Стереть звёзды'},3000)}};
+act.learn=()=>go('learn',()=>learn(firstWeakGroup()));
+act.questMenu=()=>go('quest',questMenu);
+act.spellMenu=()=>go('spell',spellMenu);
+act.starsScr=()=>go('stars',starsScr);
+function firstWeakGroup(){const i=GROUPS.findIndex(g=>g.some(l=>stars(l)<2));return i<0?0:i}
+
+/* ---------- буквы ---------- */
+let abcTok=0,cl='a';
+function learn(gi){
+  const g=GROUPS[gi];
+  app.innerHTML='<div class="chips">'+GROUPS.map((x,i)=>'<button class="chip'+(i===gi?' on':'')+'" data-a="learnG" data-i="'+i+'">'+gName(x)+'</button>').join('')+'</div>'+
+  '<section class="card"><div class="lgrid">'+g.map(l=>tile(l)).join('')+'</div>'+
+  '<div class="row" style="margin-top:14px"><button class="btn alt" data-a="abc">▶ ABC</button><button class="btn go" data-a="playG" data-i="'+gi+'">🎯 Играть: '+gName(g)+'</button></div></section>'+
+  '<section class="card"><div class="lgrid" id="all">'+AB.filter(l=>!g.includes(l)).map(l=>tile(l)).join('')+'</div><p class="muted center" style="margin:10px 0 0">Все буквы — нажми любую</p></section>';
+}
+const tile=l=>'<button class="lt'+(stars(l)>=3?' s3':'')+'" data-a="letter" data-l="'+l+'" id="t_'+l+'"><span class="big">'+bothCase(l)+'</span><span class="em">'+L[l].e+'</span><span class="st">'+starTxt(stars(l))+'</span></button>';
+act.learnG=b=>go('learn',()=>learn(+b.dataset.i));
+act.playG=b=>go('quest',()=>startQuest(GROUPS[+b.dataset.i]));
+act.abc=async()=>{
+  const my=++abcTok;stopSay();
+  for(const l of AB){
+    if(my!==abcTok)return;
+    document.querySelectorAll('.lt.lit').forEach(t=>t.classList.remove('lit'));
+    const t=$('#t_'+l);if(!t)return;t.classList.add('lit');
+    if(has('name_'+l)){await say(['name_'+l]);await wait(150)}else await wait(650);
+  }
+  document.querySelectorAll('.lt.lit').forEach(t=>t.classList.remove('lit'));
+};
+act.letter=b=>go('letter',()=>letter(b.dataset.l));
+function letter(l){
+  cl=l;const x=L[l],i=AB.indexOf(l),pv=AB[(i+25)%26],nx=AB[(i+1)%26];
+  const btns=[];
+  if(has('name_'+l))btns.push('<button class="btn" data-a="sayK" data-k="name_'+l+'">🔊 буква</button>');
+  if(has('sound_'+l))btns.push('<button class="btn" data-a="sayK" data-k="sound_'+l+'">🔊 звук</button>');
+  if(has('word_'+x.w))btns.push('<button class="btn" data-a="sayK" data-k="word_'+x.w+'">🔊 '+x.w+'</button>');
+  app.innerHTML='<section class="card detail"><div class="bigL">'+bothCase(l)+'</div><div class="em">'+x.e+'</div><div class="wd">'+wordHtml(x)+'</div>'+
+  (btns.length?'<div class="row">'+btns.join('')+'</div>':'<p class="muted" style="margin:0">🔇 Озвучки пока нет — читает учитель</p>')+
+  '<div class="tinfo tonly">Название: «'+x.name+'» · звук: '+x.snd+'</div>'+
+  '<div class="nav"><button class="btn alt" data-a="letter" data-l="'+pv+'">◀ '+bothCase(pv)+'</button><button class="btn alt" data-a="learnBack">▦</button><button class="btn alt" data-a="letter" data-l="'+nx+'">'+bothCase(nx)+' ▶</button></div></section>';
+  say(['name_'+l,'word_'+x.w]);
+}
+act.sayK=b=>say([b.dataset.k]);
+act.learnBack=()=>go('learn',()=>learn(Math.max(0,GROUPS.findIndex(g=>g.includes(cl)))));
+
+/* ---------- игра «найди букву» ---------- */
+let Q=null;
+function questMenu(){
+  app.innerHTML='<section class="card center"><h2>Какие буквы?</h2><div class="chips" style="margin-top:14px">'+
+  GROUPS.map((g,i)=>'<button class="chip" data-a="playG" data-i="'+i+'">'+gName(g)+'</button>').join('')+
+  '<button class="chip" data-a="playAll">Все буквы</button></div></section>';
+}
+act.playAll=()=>go('quest',()=>startQuest(AB));
+function startQuest(pool){Q={pool,n:0,total:10,ok:0,res:[],last:null,tries:0,first:true};nextQ()}
+function qTypes(){const t=['pic','pic','case','next'];if(anyAudio('name_')){t.push('hearName','hearName')}if(anyAudio('sound_'))t.push('hearSound');return t}
+function targetLetter(){
+  const w=Q.pool.map(l=>l===Q.last?0:1/(1+sc(l)));
+  let r=Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let i=0;i<w.length;i++){r-=w[i];if(r<=0)return Q.pool[i]}
+  return Q.pool[0];
+}
+function distract(l,n,kind){
+  const bad=new Set([l].concat((kind==='pic'&&SAMEBEG[l])?[...SAMEBEG[l]]:[]));
+  let c=[];
+  if(kind==='ear'){const g=EAR.find(s=>s.includes(l))||'';c=shuffle([...g]).slice(0,2)}
+  else if(kind==='look')c=shuffle([...(LOOK[l]||'')]).slice(0,2);
+  c=c.concat(shuffle(Q.pool),shuffle(AB)).filter((x,i,a)=>!bad.has(x)&&a.indexOf(x)===i);
+  return c.slice(0,n);
+}
+function nextQ(){
+  if(Q.n>=Q.total)return endQuest();
+  const l=targetLetter();Q.last=l;Q.cur={l,type:pick(qTypes()),up:Math.random()<.6};Q.tries=0;Q.locked=false;
+  const q=Q.cur,x=L[l];let prompt='';
+  if(q.type==='pic'){
+    const o=[l].concat(distract(l,3,'pic'));q.opts=shuffle(o);
+    prompt='<div class="emo">'+x.e+'</div><div class="wordtxt">'+wordHtml(x)+'</div><div class="ask">'+(x.p?'Какая буква в конце?':'С какой буквы?')+'</div>';
+  }else if(q.type==='case'){
+    const o=[l].concat(distract(l,3,'look'));q.opts=shuffle(o);q.optUp=!q.up;
+    prompt='<div class="bigL">'+Lt(l,q.up)+'</div><div class="ask">Найди такую же, но '+(q.up?'маленькую':'большую')+'</div>';
+  }else if(q.type==='next'){
+    const i=AB.indexOf(l),st=Math.max(0,Math.min(21,i-2)),seq=AB.slice(st,st+5);
+    const blank=i-st;q.opts=shuffle([l].concat(shuffle(AB.filter(a=>a!==l&&Math.abs(AB.indexOf(a)-i)<=8&&!seq.includes(a))).slice(0,2)));
+    prompt='<div class="seq">'+seq.map((a,k)=>k===blank?'<span class="blank">?</span>':'<span>'+Lt(a,q.up)+'</span>').join('')+'</div><div class="ask">Какой буквы не хватает?</div>';
+  }else{
+    const key=(q.type==='hearName'?'name_':'sound_')+l;
+    if(!has(key)){q.type='pic';return nextQ_retry()}
+    q.opts=shuffle([l].concat(distract(l,3,q.type==='hearName'?'ear':'look')));
+    prompt='<button class="spk" data-a="replay" aria-label="Послушать">🔊</button><div class="ask">'+(q.type==='hearName'?'Какая это буква?':'Какой это звук?')+'</div>';
+  }
+  const up=q.type==='case'?q.optUp:q.up;q.optUpFinal=up;
+  app.innerHTML='<section class="card">'+dots(Q.total,Q.res)+'<div class="prompt">'+prompt+'</div>'+
+  '<div class="opts" data-n="'+q.opts.length+'">'+q.opts.map(o=>'<button class="opt" data-a="ans" data-v="'+o+'">'+Lt(o,up)+'</button>').join('')+'</div></section>';
+  if(q.type==='pic')say(['word_'+x.w]);
+  else if(q.type==='hearName')say(['name_'+l]);
+  else if(q.type==='hearSound')say(['sound_'+l]);
+}
+function nextQ_retry(){Q.cur=null;nextQ()}
+act.replay=()=>{const q=Q.cur;if(q)say([(q.type==='hearName'?'name_':'sound_')+q.l])};
+act.ans=b=>{
+  const q=Q.cur;if(!q||Q.locked)return;
+  const v=b.dataset.v;
+  if(v===q.l){
+    Q.locked=true;b.classList.add('right');good();
+    if(Q.tries===0){Q.ok++;bump(q.l,true);Q.res.push('ok')}else Q.res.push('no');
+    say(['name_'+q.l]);
+    setTimeout(()=>{Q.n++;nextQ()},1000);
+  }else{
+    b.classList.add('wrong');b.disabled=true;bad();
+    if(Q.tries===0)bump(q.l,false);
+    Q.tries++;
+    if(Q.tries>=2){const r=document.querySelector('.opt[data-v="'+q.l+'"]');if(r)r.classList.add('hint')}
+  }
+};
+function endQuest(){
+  S.rounds++;save();cheer();burst();
+  const n=Q.ok,s=n>=9?3:n>=7?2:n>=4?1:0;
+  app.innerHTML='<section class="card center"><h2>Раунд пройден!</h2><div class="bigstars">'+starTxt(s).replace(/★/g,'⭐').replace(/☆/g,'▫️')+'</div>'+
+  '<p>С первого раза: <b>'+n+' из '+Q.total+'</b></p>'+
+  '<div class="row"><button class="btn go" data-a="again">▶ Ещё раунд</button><button class="btn alt" data-a="home">🏠</button></div></section>';
+  setPts();
+}
+act.again=()=>go('quest',()=>startQuest(Q.pool));
+act.home=()=>go('home',home);
+
+/* ---------- слова: спеллинг ---------- */
+let W=null;
+const wordLevel=w=>w.length<=3?1:w.length===4?2:3;
+const dictWords=()=>DATA.spell.filter(x=>has('word_'+x.w));
+function spellMenu(){
+  const dw=dictWords().length,ok=dw>=8;
+  app.innerHTML='<section class="card center"><h2>Собери слово</h2><p class="muted" style="margin:6px 0 14px">Смотри на картинку и ставь буквы по порядку</p>'+
+  '<div class="menu" style="margin:0">'+
+  '<button class="m3" data-a="startSpell" data-m="1"><span class="ic">🐱</span><b>3 буквы</b></button>'+
+  '<button class="m2" data-a="startSpell" data-m="2"><span class="ic">🐟</span><b>4 буквы</b></button>'+
+  '<button class="m1" data-a="startSpell" data-m="3"><span class="ic">🐉</span><b>5–6 букв</b></button>'+
+  '<button class="m4" '+(ok?'data-a="startSpell" data-m="4"':'disabled style="opacity:.5"')+'><span class="ic">🎧</span><b>Диктант</b><small>'+(ok?'слушай и пиши':'🔒 нужна озвучка')+'</small></button>'+
+  '</div></section>';
+}
+act.startSpell=b=>{
+  const m=+b.dataset.m;
+  let pool=m===4?dictWords():DATA.spell.filter(x=>wordLevel(x.w)===m);
+  const w=[];const bag=pool.slice();
+  while(w.length<6&&bag.length){
+    const ws=bag.map(x=>1/(1+wst(x.w)*1.5));let r=Math.random()*ws.reduce((a,c)=>a+c,0),k=0;
+    for(;k<ws.length-1;k++){r-=ws[k];if(r<=0)break}
+    w.push(bag.splice(k,1)[0]);
+  }
+  W={mode:m,list:w,i:0,res:[]};go('spell',nextWord);
+};
+function nextWord(){
+  if(W.i>=W.list.length)return endSpell();
+  const x=W.list[W.i];
+  const extra=x.w.length<=3?2:3;
+  const have=new Set(x.w);
+  const more=[];
+  [...new Set([...x.w].flatMap(c=>[...(LOOK[c]||'')]))].concat(shuffle(AB)).forEach(c=>{if(!have.has(c)&&!more.includes(c)&&more.length<extra)more.push(c)});
+  let tiles=[...x.w].concat(more),t=shuffle(tiles);
+  if(t.join('').slice(0,x.w.length)===x.w)t=shuffle(tiles);
+  W.cur={x,tiles:t,placed:0,errs:0,hints:0,done:false,ghost:W.mode!==4&&wst(x.w)===0};
+  const c=W.cur;
+  app.innerHTML='<section class="card">'+dots(W.list.length,W.res)+
+  '<div class="pic" id="pic">'+(W.mode===4?'<button class="spk" data-a="sayWord" aria-label="Послушать слово">🔊</button>':x.e)+'</div>'+
+  '<div class="slots" id="slots">'+[...x.w].map(ch=>'<span class="slot'+(c.ghost?' ghost':'')+'">'+(c.ghost?ch:'')+'</span>').join('')+'</div>'+
+  '<div class="tiles" id="tiles">'+t.map((ch,i)=>'<button class="tile" data-a="tile" data-ch="'+ch+'" data-i="'+i+'">'+ch+'</button>').join('')+'</div>'+
+  '<div class="row" id="ctl"><button class="btn small alt" data-a="hint">💡</button>'+(has('word_'+x.w)?'<button class="btn small alt" data-a="sayWord">🔊</button>':'')+'</div></section>';
+  say(['word_'+x.w]);
+}
+act.sayWord=()=>{if(W&&W.cur)say(['word_'+W.cur.x.w])};
+function clearHint(){document.querySelectorAll('.tile.hint').forEach(t=>t.classList.remove('hint'))}
+function needTile(){const c=W.cur,need=c.x.w[c.placed];return [...document.querySelectorAll('.tile:not(.used)')].find(t=>t.dataset.ch===need)}
+act.hint=()=>{const c=W&&W.cur;if(!c||c.done)return;c.hints++;const t=needTile();if(t){clearHint();t.classList.add('hint')}};
+act.tile=b=>{
+  const c=W&&W.cur;if(!c||c.done)return;
+  clearHint();
+  const need=c.x.w[c.placed];
+  if(b.dataset.ch===need){
+    b.classList.add('used');b.disabled=true;
+    const sl=document.querySelectorAll('#slots .slot')[c.placed];
+    sl.textContent=need;sl.classList.remove('ghost');sl.classList.add('fill');
+    c.placed++;good();say(['name_'+need]);
+    if(c.placed===c.x.w.length)finishWord();
+  }else{
+    c.errs++;bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
+    if(c.errs>=2){const t=needTile();if(t)t.classList.add('hint')}
+  }
+};
+async function finishWord(){
+  const c=W.cur;c.done=true;
+  const clean=c.errs===0&&c.hints===0;
+  if(clean){S.w[c.x.w]=Math.min(3,(S.w[c.x.w]||0)+1);save()}
+  W.res.push(clean?'ok':'no');setPts();
+  if(W.mode===4)$('#pic').textContent=c.x.e;
+  $('#pic').classList.add('bounce');cheer();burst();
+  const seq=[...c.x.w].map(ch=>'name_'+ch).concat('word_'+c.x.w);
+  $('#ctl').innerHTML='<button class="btn go" data-a="nextWord">'+(W.i+1>=W.list.length?'🏁':'▶')+'</button>';
+  await wait(500);say(seq);
+}
+act.nextWord=()=>{W.i++;nextWord()};
+document.addEventListener('keydown',e=>{
+  if(scr!=='spell'||!W||!W.cur||W.cur.done||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/^[a-z]$/i.test(e.key)){
+    const k=e.key.toLowerCase(),c=W.cur,t=[...document.querySelectorAll('.tile:not(.used)')].filter(x=>x.dataset.ch===k);
+    if(!t.length)return;
+    act.tile(t.find(x=>x.dataset.ch===c.x.w[c.placed])||t[0]);
+  }
+});
+function endSpell(){
+  const ok=W.res.filter(r=>r==='ok').length;
+  app.innerHTML='<section class="card center"><h2>Все слова собраны!</h2>'+
+  '<div class="res" style="margin:12px 0">'+W.list.map(x=>'<div><div class="e">'+x.e+'</div><b>'+x.w+'</b><div class="s">'+starTxt(wst(x.w))+'</div></div>').join('')+'</div>'+
+  '<p>Без ошибок и подсказок: <b>'+ok+' из '+W.list.length+'</b></p>'+
+  '<div class="row"><button class="btn go" data-a="startSpell" data-m="'+W.mode+'">▶ Ещё</button><button class="btn alt" data-a="spellMenu">🔁</button><button class="btn alt" data-a="home">🏠</button></div></section>';
+  cheer();burst();
+}
+
+/* ---------- звёзды ---------- */
+function starsScr(){
+  const got=DATA.spell.filter(x=>wst(x.w)>0);
+  app.innerHTML='<section class="card center"><div class="rank">'+rank()+'</div><h2>⭐ '+total()+'</h2></section>'+
+  '<section class="card"><h3 style="margin-bottom:10px">Буквы</h3><div class="lgrid">'+AB.map(l=>tile(l)).join('')+'</div></section>'+
+  '<section class="card"><h3 style="margin-bottom:10px">Слова: '+got.length+' из '+DATA.spell.length+'</h3>'+
+  (got.length?'<div class="res">'+got.map(x=>'<div><div class="e">'+x.e+'</div><b>'+x.w+'</b><div class="s">'+starTxt(wst(x.w))+'</div></div>').join('')+'</div>':'<p class="muted">Здесь появятся слова, которые ты собрал без ошибок.</p>')+'</section>';
+}
+home();setPts();
+})();
+</script>
+</body>
+</html>
